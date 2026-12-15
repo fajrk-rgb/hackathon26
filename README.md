@@ -3,9 +3,8 @@ Your appointment, on your terms.
 
 hackathon26 · Promptique
 
-Team [name] · Members [names] · University [university]
+Team Promptique · Members Zarwa Ayaz, Khadija Rehman, Fajr Kashif · University CUI, Lahore
 
-Live app [production URL] · Demo video [Drive URL] · Repository [fajrk-rgb/hackathon26](https://github.com/fajrk-rgb/hackathon26)
 
 Changing a clinic visit can involve repeated calls and a risk of losing the original slot. Saathi lets patients negotiate times in English or Roman Urdu, compare options and explicitly approve changes. Reception sees bookings, filters, cancellations and the change history.
 
