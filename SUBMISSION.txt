@@ -1,0 +1,7 @@
+Team ID:
+Team Name:
+University:
+Team Members:
+Live Demo Link:
+Demo Video Link:
+GitHub Repository Link: https://github.com/fajrk-rgb/hackathon26

@@ -1,0 +1,495 @@
+/* Transform and opacity are the only animated properties. */
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes surface {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.972);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes exitPage {
+  to {
+    transform: scale(0.982) translateY(-9px);
+    opacity: 0;
+  }
+}
+@keyframes enterPage {
+  from {
+    transform: scale(1.014) translateY(12px);
+    opacity: 0;
+  }
+}
+@keyframes rightIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rightOut {
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes unfurl {
+  from {
+    opacity: 0;
+    transform: translate(-14px, 10px) scale(0.9);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translate(-12%, 10%) scale(1.1);
+  }
+}
+@keyframes breeze {
+  to {
+    transform: translateX(22px);
+  }
+}
+@keyframes sway {
+  to {
+    transform: rotate(1.7deg);
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.05);
+    opacity: 0.85;
+  }
+}
+@keyframes ping {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  75%,
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+@keyframes dots {
+  0%,
+  70%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(1px);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-130%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+@keyframes settle {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.93);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.009);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes success {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-22deg);
+  }
+  64% {
+    opacity: 1;
+    transform: scale(1.18) rotate(6deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes nudge {
+  20% {
+    transform: translateX(-4px);
+  }
+  45% {
+    transform: translateX(3px);
+  }
+  70% {
+    transform: translateX(-1.4px);
+  }
+}
+@keyframes changed {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.activity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: 100%;
+  width: fit-content;
+  color: var(--teal);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 12px 17px;
+  background: #e5f0df;
+  border-radius: 6px 18px 18px 18px;
+  font-weight: 550;
+}
+.activity:after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 48%;
+  background: linear-gradient(95deg, transparent, #fff9, transparent);
+  z-index: -1;
+}
+.primary .activity {
+  color: white;
+  background: transparent;
+  font-size: 14px;
+  padding: 4px;
+}
+.typing {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.typing span {
+  height: 5px;
+  width: 5px;
+  background: currentColor;
+  border-radius: 50%;
+}
+header i:after,
+.badge:not(.CANCELLED):before,
+.seal:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #229366;
+  opacity: 0;
+}
+.badge:not(.CANCELLED):before {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+}
+button:enabled:active {
+  transform: translateY(1px) scale(0.97);
+}
+:where(.actions, .accounts, .choices) button,
+.primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(.accounts, .choices, .actions) button:before,
+  .primary:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 0;
+    background: radial-gradient(
+      circle at var(--x, 50%) var(--y, 50%),
+      #acdba86b,
+      transparent 80%
+    );
+    opacity: 0;
+    transition: opacity 0.22s;
+  }
+  .primary:before {
+    background: radial-gradient(
+      circle at var(--x, 50%) var(--y, 50%),
+      #67e5b344,
+      transparent 68%
+    );
+  }
+  :where(.accounts, .choices, .actions) button:enabled:hover:before,
+  .primary:enabled:hover:before {
+    opacity: 1;
+  }
+  button:enabled:hover:not(:active) {
+    transform: translateY(-2px);
+  }
+  .accounts button:hover .accountArrow,
+  .accounts button[aria-pressed="true"] .accountArrow {
+    opacity: 1;
+  }
+  button:enabled:hover .lucide-arrow-right,
+  .doctorLink:hover > svg {
+    transform: translateX(3px);
+  }
+  .visit:hover,
+  .drawer article:hover {
+    transform: translateY(-2px);
+  }
+  tbody tr:hover {
+    background: #f5f9ef;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: exitPage 0.27s var(--ease) both;
+  }
+  ::view-transition-new(root) {
+    animation: enterPage 0.42s var(--ease) both;
+  }
+  button svg,
+  .visit,
+  .drawer article,
+  .intro,
+  .signin > div {
+    transition:
+      transform 0.23s var(--ease),
+      opacity 0.23s var(--ease);
+  }
+  .login[data-leaving="true"] .intro {
+    transform: scale(0.989);
+  }
+  .login[data-leaving="true"] .signin > div {
+    transform: translateY(-5px);
+  }
+  .intro .brand,
+  .introText > *,
+  .intro small,
+  .signin h1,
+  .signin h1 + p,
+  .signin form,
+  .signin .divider,
+  .accounts button,
+  .signin .hint,
+  .heading,
+  .stats article,
+  .stats h2,
+  .table,
+  .timeline,
+  .timeline > div,
+  .drawer article,
+  .actions button,
+  .choices button,
+  .activity > div,
+  .empty,
+  .loading > * {
+    animation: lift 0.4s var(--ease) backwards;
+  }
+  :is(.introText, .accounts, .actions, .choices, .stats, .drawerBody)
+    > :nth-child(2),
+  .signin h1 + p,
+  .stats,
+  .heading {
+    animation-delay: 50ms;
+  }
+  :is(.introText, .accounts, .actions, .choices, .stats, .drawerBody)
+    > :nth-child(3),
+  .signin form,
+  .table {
+    animation-delay: 95ms;
+  }
+  :is(.accounts, .actions, .choices, .stats, .drawerBody) > :nth-child(4),
+  .signin .divider,
+  .timeline {
+    animation-delay: 135ms;
+  }
+  :is(.accounts, .stats) > :nth-child(5),
+  .signin .hint {
+    animation-delay: 175ms;
+  }
+  .intro .hills {
+    animation: lift 0.68s var(--ease) backwards;
+  }
+  .sun {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: breathe 8s ease-in-out infinite;
+  }
+  .clouds {
+    animation: breeze 17s ease-in-out infinite alternate;
+  }
+  .flock {
+    animation: breeze 10s ease-in-out -4s infinite alternate-reverse;
+  }
+  .branches {
+    transform-origin: 50% 85%;
+    animation: sway 8s ease-in-out infinite alternate;
+  }
+  .intro::before,
+  .chat::before,
+  .signin::before,
+  .welcome::before {
+    animation: drift 11s ease-in-out infinite alternate;
+  }
+  header i:after {
+    animation: ping 2.5s ease-out infinite;
+  }
+  .badge:not(.CANCELLED):before {
+    animation: breathe 2.8s ease-in-out infinite;
+  }
+  aside {
+    animation: unfurl 0.42s var(--ease);
+  }
+  .frond {
+    transform-origin: bottom left;
+    animation: fadeIn 0.75s var(--ease);
+  }
+  .patient > .panel {
+    animation: rightIn 0.52s var(--ease);
+  }
+  header,
+  .welcome,
+  footer,
+  .stats,
+  .modal[open] {
+    animation: surface 0.39s var(--ease) backwards;
+  }
+  .welcome {
+    animation-delay: 0.045s;
+  }
+  footer {
+    animation-delay: 0.09s;
+  }
+  .drawer[open] {
+    animation: rightIn 0.44s cubic-bezier(0.2, 0.94, 0.32, 1.04);
+  }
+  .drawer[data-closing="true"] {
+    animation: rightOut 0.24s cubic-bezier(0.55, 0.02, 0.88, 0.6) both;
+  }
+  dialog[open]::backdrop {
+    animation: fadeIn 0.28s ease-out;
+  }
+  .drawer[data-closing="true"]::backdrop {
+    animation: fadeIn 0.23s ease-in reverse both;
+  }
+  .line {
+    animation: surface 0.3s var(--ease);
+    transform-origin: bottom left;
+  }
+  .line.user {
+    transform-origin: bottom right;
+  }
+  .assistant .replyCopy > span {
+    display: inline;
+    animation: fadeIn 0.24s ease-out backwards;
+  }
+  .review {
+    animation: settle 0.42s var(--ease) backwards;
+  }
+  .review .detail:first-child {
+    animation: unfurl 0.32s var(--ease) both;
+  }
+  .review .detail:nth-child(3) {
+    animation: lift 0.32s 0.14s var(--ease) backwards;
+  }
+  .switchTime {
+    animation: success 0.37s 0.1s var(--ease) backwards;
+  }
+  .seal svg,
+  .accounts .lucide-check {
+    animation: success 0.46s var(--ease) both;
+  }
+  .seal:before {
+    animation: ping 0.72s 0.13s ease-out;
+  }
+  .conflict,
+  [role="alert"]:not(:empty) {
+    animation: nudge 0.32s ease-in-out;
+  }
+  .activity:after {
+    animation: sweep 1.5s ease-in-out infinite;
+  }
+  .activity > div {
+    animation-duration: 0.21s;
+  }
+  .typing span {
+    animation: dots 1.02s ease-in-out infinite;
+  }
+  .typing span:nth-child(2) {
+    animation-delay: 0.13s;
+  }
+  .typing span:nth-child(3) {
+    animation-delay: 0.26s;
+  }
+  .justUpdated td,
+  .visit.justUpdated {
+    position: relative;
+    isolation: isolate;
+  }
+  .justUpdated td:after,
+  .visit.justUpdated:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: -1;
+    background: #c6edcb;
+    animation: changed 1.75s ease-out forwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-new(*),
+  ::view-transition-old(*) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  button:enabled:hover,
+  button:enabled:active,
+  .visit:hover,
+  .drawer article:hover,
+  button:hover svg {
+    transform: none !important;
+  }
+  .activity:after {
+    display: none;
+  }
+}
